@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reference Scout"
+  short_description: "Find a shot, compare styles and plan a camera test"
+  default_prompt: "Use $minecraft-reference-scout to find two shot boards and plan an original test from my brief."

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file:; script-src 'self' file:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Style lab · Minecraft Animation Brain</title>
+<link rel="stylesheet" href="art/lab.css">
+<script defer src="art/cards.js"></script>
+<script defer src="art/lab.js"></script>
+</head>
+<body>
+<a href="#lab" class="off" data-t="skip">Go to workspace</a>
+<header><div class="wrap top">
+<a href="#lab" class="wordmark"><svg viewBox="0 0 56 46" width="46" height="42" aria-hidden="true"><path fill="currentColor" d="M2 9 20 0 38 9 20 18zM2 13l16 8v19L2 32zM22 21l16-8v7l-10 5v5l10-5v7l-16 8Z"/><path d="M43 3v22m-4-2 8-4m-5 13 11-6v10l-11 6z" fill="none" stroke="#f3f1e7" stroke-width="3"/></svg><span>Minecraft Animation <b>Brain</b></span></a>
+<nav><a href="#library" data-t="boards">Boards</a><a href="#sources" data-t="scout">Research</a><a href="#journal" data-t="book">Notebook</a><button id="lang" lang="fr">FR</button></nav></div></header>
+<noscript>Open gallery/README.md for a text and picture edition without JavaScript.</noscript>
+<main class="wrap" id="lab">
+<div class="intro">
+<div><div class="over" data-t="intro">Style lab / 01</div>
+<h1 data-t="title">How should the shot feel?</h1>
+<p data-t="subtitle">Take the framing from one board and the timing from a second. Try the combination in your own scene.</p></div>
+<button class="subtle" id="reset" data-t="demo">Load the flight example</button>
+</div>
+<div class="layout">
+<section aria-label="Study pair" id="pair">
+<form class="search" id="queryForm">
+<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10" r="7" stroke="currentColor" fill="none" stroke-width="2"/><path d="M15 16 21 22" stroke="currentColor" stroke-width="2.5"/></svg>
+<input id="search" autocomplete="off" type="search" aria-label="Find a gesture" maxlength="100" placeholder="Try low flight, eye lead or a heavy strike">
+<button class="positive" data-t="search">Search</button>
+</form>
+<p id="hit" role="status"></p>
+<div id="pairA" class="card"></div>
+<div id="pairB" class="card"></div>
+<div class="between"><button id="swap" class="subtle" data-t="swap">Swap the two choices</button><a href="#library" data-t="all">See all 22 boards ↓</a></div>
+</section>
+<aside id="exercise">
+<div class="between"><div class="over" data-t="trial">Trial / 01</div><span id="fpsTag"></span></div>
+<h2 id="trialTitle"></h2>
+<p id="compose"></p>
+<div class="controls">
+<label><span data-t="start">First frame</span><input type="number" min="1" max="1000000" step="1" value="1" id="start"></label>
+<label><span data-t="fps">FPS</span><select id="fps"><option>24</option><option>25</option><option selected>30</option><option>48</option><option>50</option><option>60</option><option>120</option></select></label>
+<label><span data-t="scale">Stretch ×</span><input type="number" min="0.1" max="8" step="0.05" value="1" id="scale"></label>
+</div>
+<div id="beats" aria-live="polite"></div>
+<div class="answer"><div class="over" data-t="human">Playback test</div><p id="check"></p></div>
+<div class="actions"><button class="solid" id="copy" data-t="copy">Copy prompt</button><button id="save" data-t="save">Save trial</button></div>
+<details><summary data-t="preview">Read the prompt</summary><textarea id="prompt" rows="9" readonly aria-label="Prompt"></textarea></details>
+</aside>
+</div>
+<section id="library" class="chapter">
+<div class="sectionline"><div><div class="over" data-t="library">02 / The boards</div><h2 data-t="compare">Choose a different example</h2></div>
+<div class="filters"><label><span class="off" data-t="project">Project</span><select id="project"></select></label><label><span class="off" data-t="topic">Topic</span><select id="topic"></select></label></div></div>
+<p data-t="explain">Select a picture to inspect three frames. Assign it to framing or timing.</p>
+<div id="gallery"></div>
+</section>
+<section class="chapter" id="sources">
+<div class="over" data-t="outside">03 / New sources</div>
+<h2 data-t="outsideTitle">Search beyond these boards</h2>
+<div class="columns">
+<div><p data-t="lead">Use a generic action. These are public search links. Check credits and timecodes before you record a decision.</p>
+<label class="term"><span data-t="query">Public search terms</span><input id="keywords" autocomplete="off" maxlength="120" value="Minecraft animation low flight"></label>
+<button id="prepare" class="positive" data-t="prepare">Prepare links</button></div>
+<div><p id="sourcesHint" role="status" data-t="linkHint">No request leaves this page until you open a link. Use the skill to research specific shots and add personal boards.</p>
+<div id="outLinks" class="actions"></div>
+<code id="ask"></code><button id="copyscout" class="subtle" data-t="copyScout">Copy scout request</button></div>
+</div></section>
+<section id="journal" class="chapter">
+<div class="over" data-t="personal">04 / Your style</div>
+<h2 data-t="result">What did you decide?</h2>
+<p data-t="memory">Notes stay in this tab until you close it. Save a copy to keep your decisions. Nothing here trains a model.</p>
+<div class="columns">
+<form id="decision">
+<div class="noteFields"><label><span data-t="project">Project</span><input id="projectTitle" maxlength="60" required autocomplete="off"></label><label><span data-t="choice">Decision</span><select id="verdict"></select></label></div>
+<label><span data-t="reason">Which choice worked, and why?</span><textarea id="why" rows="3" required maxlength="500" placeholder="I kept the bridge in frame until the wing touched the water."></textarea></label>
+<button type="submit" id="addnote" class="positive" data-t="add">Record this test</button>
+</form>
+<div><div class="between"><b id="noteCount"></b><div class="actions"><button id="download" data-t="export">Save notebook</button><button id="restore" data-t="load">Open JSON</button><input type="file" accept=".json" id="open" hidden></div></div>
+<div id="notes"></div></div>
+</div>
+</section>
+</main>
+<footer class="wrap between"><span data-t="footer">22 boards · Four projects · Still images only</span><a href="#lab" data-t="return">Back to the top ↑</a></footer>
+<dialog id="detail">
+<div class="between"><div id="modalTag" class="over"></div><button id="close" data-t="close">Close</button></div>
+<h2 id="dialogTitle"></h2>
+<div id="cell"><img alt="" id="still"></div>
+<div id="nums" class="between"></div>
+<p id="evidence"></p><p id="trialDetails"></p>
+<div class="actions"><button class="positive" id="useA" data-t="asFrame">Use framing</button><button class="positive" id="useB" data-t="asRhythm">Use timing</button></div>
+</dialog>
+<p id="toast" role="status" aria-live="polite"></p>
+</body></html>

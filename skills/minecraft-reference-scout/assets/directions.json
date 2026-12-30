@@ -1,0 +1,597 @@
+{
+  "blade-contact": {
+    "partner": "anvil",
+    "keywords": "blade combat contact deflection duels epee etincelle parade silhouette",
+    "en": {
+      "title": "Blade against bolt",
+      "frame": "Leave air around the blade so the gap reads before the spark.",
+      "rhythm": "Show the cause before the burst. Compare with a striking tool.",
+      "check": "Can you point to contact with all flashes off?"
+    },
+    "fr": {
+      "title": "La parade",
+      "frame": "Dégage le fil de la lame pour voir le vide avant l’étincelle.",
+      "rhythm": "Fais lire le contact avant le jaillissement. Compare avec une frappe.",
+      "check": "Peux-tu montrer le contact en coupant les flashs ?",
+      "labels": [
+        "Écart",
+        "Contact",
+        "Étincelles"
+      ],
+      "observed": "À l’image 264, la flèche frôle le tranchant. Le premier contact mesuré dans la scène a lieu à la 265. À la 268, les éclats dépassent la lame."
+    },
+    "offsets": [
+      0,
+      1,
+      4
+    ]
+  },
+  "raised-hammer": {
+    "partner": "wand-arc",
+    "keywords": "anticipation geste gesture inertia marteau mass massue outil poids weight",
+    "en": {
+      "title": "The hand leads",
+      "frame": "Keep the wrist and tool head clear of the face at the top of the arc.",
+      "rhythm": "Try a slow lift and a shorter turn into the stroke.",
+      "check": "Does the handle drift when you step between keys?"
+    },
+    "fr": {
+      "title": "La main guide",
+      "frame": "Détache le poignet et la tête de l’outil du visage au sommet de l’arc.",
+      "rhythm": "Teste une montée lente et un retournement plus bref.",
+      "check": "Le manche glisse-t-il quand tu avances image par image ?",
+      "labels": [
+        "Levée",
+        "Sommet",
+        "Retour"
+      ],
+      "observed": "Le manche dépasse un peu du poing. Le marteau monte à l’extérieur des cheveux avant de revenir vers le centre."
+    },
+    "offsets": [
+      0,
+      10,
+      15
+    ]
+  },
+  "anvil": {
+    "partner": "blade-contact",
+    "keywords": "anvil choc ecrasement enclume force forge poids rebound squash weight",
+    "en": {
+      "title": "Give an impact weight",
+      "frame": "Place the tool, the struck surface and the reaction in the same frame.",
+      "rhythm": "Start on contact, compress, then release. Add the approach before this exercise.",
+      "check": "Does compression follow the hit even at half speed?"
+    },
+    "fr": {
+      "title": "Donner du poids",
+      "frame": "Montre l’outil, la surface frappée et la réaction dans le même cadre.",
+      "rhythm": "Commence au contact, comprime puis relâche. Ajoute l’élan avant cet essai.",
+      "check": "La compression suit-elle la frappe même au ralenti ?",
+      "labels": [
+        "Frappe",
+        "Écrasement",
+        "Rebond"
+      ],
+      "observed": "Le marteau frappe à la 23. Le cube s’aplatit à la 25. À la 31, le manche dégage les deux yeux."
+    },
+    "offsets": [
+      0,
+      2,
+      8
+    ]
+  },
+  "empty-fist": {
+    "partner": "soften-the-face",
+    "keywords": "comedy comic comique escaped fermer fuite gag grasp hand late miss rate reaction yeux",
+    "en": {
+      "title": "The empty grasp",
+      "frame": "Hold the hand in silhouette beside the eyes. Let the audience find the gap.",
+      "rhythm": "Close the grip before changing the expression.",
+      "check": "Do you understand the miss without the reaction shot?"
+    },
+    "fr": {
+      "title": "La main vide",
+      "frame": "Détache la main à côté des yeux. Laisse le public découvrir le vide.",
+      "rhythm": "Referme la main avant de changer l’expression.",
+      "check": "Comprends-tu le raté sans le contrechamp ?",
+      "labels": [
+        "Approche",
+        "Prise",
+        "Fuite"
+      ],
+      "observed": "Le pouce atteint le bloc lumineux. Les doigts se ferment en dessous. La bouche s’ouvre quand le bloc s’échappe par le haut."
+    },
+    "offsets": [
+      0,
+      6,
+      12
+    ]
+  },
+  "forge-loop": {
+    "partner": "second-drop",
+    "keywords": "boucle cycle debut endless fin gag loop match raccord repeats seamless",
+    "en": {
+      "title": "Across the seam",
+      "frame": "Keep a fixed landmark at the edge when the action returns to its start.",
+      "rhythm": "Read through the end of the cycle. The next sample belongs to the next lap.",
+      "check": "Play three times. Does any beat hold twice?"
+    },
+    "fr": {
+      "title": "Tourner en boucle",
+      "frame": "Garde un repère fixe au bord quand le geste revient au départ.",
+      "rhythm": "Lis au-delà de la fin. Le dernier échantillon appartient au tour suivant.",
+      "check": "Joue trois tours. Une pose reste-t-elle deux fois de suite ?",
+      "labels": [
+        "Élan",
+        "Fin",
+        "Reprise"
+      ],
+      "observed": "Le marteau quitte l’enclume en fin de boucle et continue de monter à la reprise. Ici, l’image 4 suit le retour à l’image 1."
+    },
+    "wrap": 180,
+    "offsets": [
+      0,
+      9,
+      13
+    ]
+  },
+  "canal-takeoff": {
+    "partner": "wing-skim",
+    "keywords": "approach behind canal decollage drop elytres envol gliding plongeon poursuite roofs scale speed takeoff toit",
+    "en": {
+      "title": "Off the roof",
+      "frame": "Follow from behind. Use the bridge to measure the span of the wings.",
+      "rhythm": "Keep the edge visible through the push, then let the crossing fill the shot.",
+      "check": "Can you see what the feet left and where the wings open?"
+    },
+    "fr": {
+      "title": "Du toit au canal",
+      "frame": "Suis le départ de dos. Le pont donne la taille des ailes.",
+      "rhythm": "Garde le bord du toit pendant l’impulsion puis laisse le passage remplir le cadre.",
+      "check": "Vois-tu l’appui quitté et le déploiement des ailes ?",
+      "labels": [
+        "Toit",
+        "Chute",
+        "Pont"
+      ],
+      "observed": "Les ailes sont repliées au bord du toit. On passe derrière le personnage quand le toit cède la place au canal. Le pont encadre les ailes déployées."
+    },
+    "offsets": [
+      0,
+      31,
+      62
+    ]
+  },
+  "wing-skim": {
+    "partner": "crystal-landing",
+    "keywords": "aile canal chase eau effleurer elytra elytres flight glide low over ras riviere sillage skim survol virage vol water wings",
+    "en": {
+      "title": "Skim the water",
+      "frame": "Frame the low wing against a clean strip of water. Keep the high tip visible under the bridge.",
+      "rhythm": "Approach, skim, then lift. Give the surface time to react.",
+      "check": "Do you see the wing touch before the light peaks on the water?"
+    },
+    "fr": {
+      "title": "Raser l’eau",
+      "frame": "Détache l’aile basse sur une bande d’eau. Garde la pointe haute visible sous le pont.",
+      "rhythm": "Approche, effleure et remonte. Laisse le temps à la surface de réagir.",
+      "check": "Vois-tu l’aile toucher avant le pic de lumière sur l’eau ?",
+      "labels": [
+        "Virage",
+        "Contact",
+        "Remontée"
+      ],
+      "observed": "Sous le pont, le personnage s’incline. La pointe de l’aile basse touche le canal tandis que l’autre reste en hauteur. Un sillage se forme derrière la pointe basse."
+    },
+    "offsets": [
+      0,
+      15,
+      24
+    ]
+  },
+  "roof-gap": {
+    "partner": "offered-hand",
+    "keywords": "axe axis crossing echelle espace geographie geography jump leap ledges parkour poursuite roofs rooftop saut toit two",
+    "en": {
+      "title": "Keep both ledges",
+      "frame": "Show the launch point and the landing ledge together, with different trim colors.",
+      "rhythm": "Hold on the origin, cross the gap and settle at the destination.",
+      "check": "Can a viewer trace the path on a paused wide shot?"
+    },
+    "fr": {
+      "title": "Deux toits dans le cadre",
+      "frame": "Réunis les deux corniches dans le cadre avec des couleurs distinctes.",
+      "rhythm": "Marque le départ, franchis le vide puis pose-toi à l’arrivée.",
+      "check": "Peut-on retracer le trajet sur un plan large en pause ?",
+      "labels": [
+        "Arrivée",
+        "Saut",
+        "Réception"
+      ],
+      "observed": "Les deux toits ont des bordures distinctes. Le deuxième personnage quitte le côté rouge et rejoint le premier sur le bleu. Les deux rebords restent visibles."
+    },
+    "offsets": [
+      0,
+      31,
+      45
+    ]
+  },
+  "second-drop": {
+    "partner": "empty-fist",
+    "keywords": "blague chute echec expectation failed gag glissade joke landing reaction repeat retard slip surprise try",
+    "en": {
+      "title": "The second fall",
+      "frame": "Hold the landing surface in shot while the character believes they made it.",
+      "rhythm": "Give the landing a beat before the second slip.",
+      "check": "Can you name the moment the audience relaxes?"
+    },
+    "fr": {
+      "title": "La deuxième chute",
+      "frame": "Garde la surface visible pendant que le personnage se croit arrivé.",
+      "rhythm": "Laisse respirer la réception avant la glissade.",
+      "check": "À quel moment le public se détend-il ?",
+      "labels": [
+        "Chute",
+        "Contact",
+        "Glissement"
+      ],
+      "observed": "Un pétale se pose au-dessus des lunettes. Cinq images plus tard, les verres couvrent les yeux comme au départ, à la 22. L’ami tient toujours sa carotte."
+    },
+    "offsets": [
+      0,
+      10,
+      15
+    ]
+  },
+  "follow-the-blue": {
+    "partner": "soften-the-face",
+    "keywords": "attention bleu blue butterfly eye focus lead mise papillon point pulling regard reveal revelation transition",
+    "en": {
+      "title": "Pass the gaze",
+      "frame": "Place the blue shape near the next face before shifting attention.",
+      "rhythm": "Let the moving subject arrive, then change focus.",
+      "check": "With the image small, do your eyes land on the face?"
+    },
+    "fr": {
+      "title": "Guider le regard",
+      "frame": "Amène la forme bleue près du visage avant de déplacer l’attention.",
+      "rhythm": "Laisse le sujet arriver avant de changer le point.",
+      "check": "En miniature, ton regard finit-il sur le visage ?",
+      "labels": [
+        "Ailes",
+        "Regard",
+        "Visage"
+      ],
+      "observed": "Le papillon est d’abord net près de la lumière. Les yeux apparaissent quand le personnage se tourne. La lampe glisse vers le bord gauche."
+    },
+    "offsets": [
+      0,
+      25,
+      54
+    ]
+  },
+  "crystal-landing": {
+    "partner": "wing-skim",
+    "keywords": "atterrissage butterfly contact cristal crystal delai delayed glow lumiere magic magie papillon reaction response touching",
+    "en": {
+      "title": "Light after landing",
+      "frame": "Keep the feet and the crystal edge together. Leave the upper facets clear.",
+      "rhythm": "Try a delayed light peak after the landing. The bright sample is a timing cue to test.",
+      "check": "Can the viewer identify which touch caused the glow?"
+    },
+    "fr": {
+      "title": "La lumière après la pose",
+      "frame": "Réunis les pattes et l’arête du cristal. Dégage les facettes supérieures.",
+      "rhythm": "Essaie un pic de lumière après la pose. L’image lumineuse sert de repère à tester.",
+      "check": "Le public sait-il quel contact déclenche la lueur ?",
+      "labels": [
+        "Descente",
+        "Pose",
+        "Lueur"
+      ],
+      "observed": "Les ailes s’ouvrent au-dessus du cristal. Les pieds se posent à la 178. Les facettes supérieures sont plus claires à la 191."
+    },
+    "offsets": [
+      0,
+      15,
+      28
+    ]
+  },
+  "soften-the-face": {
+    "partner": "empty-fist",
+    "keywords": "acting blink brows clignement expression eyelids eyes facial look paupieres regard smile sourcils sourire visage",
+    "en": {
+      "title": "A small smile",
+      "frame": "Give both eyes breathing room. Clear bright objects behind the head.",
+      "rhythm": "Let recognition precede the blink and release the smile after it.",
+      "check": "Can you identify the change at thumbnail size?"
+    },
+    "fr": {
+      "title": "Un léger sourire",
+      "frame": "Dégage les deux yeux et retire les objets brillants derrière la tête.",
+      "rhythm": "Laisse la reconnaissance précéder le clignement. Libère le sourire ensuite.",
+      "check": "Lis-tu le changement à la taille d’une vignette ?",
+      "labels": [
+        "Regard",
+        "Paupières",
+        "Sourire"
+      ],
+      "observed": "Le regard s’abaisse. À la 231, les paupières sont fermées et la bouche amorce un sourire. Les yeux se rouvrent sur le cristal."
+    },
+    "offsets": [
+      0,
+      12,
+      38
+    ]
+  },
+  "wand-arc": {
+    "partner": "raised-hammer",
+    "keywords": "appui arc arm baguette epaule gesture hand magic magie poids shoulder torsion transfer wand",
+    "en": {
+      "title": "Swing from the feet",
+      "frame": "Show the planted foot, shoulder and arc of the tip together.",
+      "rhythm": "Plant, turn, extend. Let the last link arrive late.",
+      "check": "Does the arc still work with the trail hidden?"
+    },
+    "fr": {
+      "title": "Le geste part du sol",
+      "frame": "Cadre ensemble l’appui, l’épaule et la trajectoire de la pointe.",
+      "rhythm": "Ancre, tourne et tends le bras. Laisse la pointe finir le geste.",
+      "check": "L’arc reste-t-il lisible sans la traînée ?",
+      "labels": [
+        "Appui",
+        "Rotation",
+        "Extension"
+      ],
+      "observed": "Les bottes restent visibles sous le corps penché. La main tourne le cristal vers l’extérieur. La caméra se relève avec le bras."
+    },
+    "offsets": [
+      0,
+      17,
+      46
+    ]
+  },
+  "sunrise": {
+    "partner": "light-crosses",
+    "keywords": "architecture castle chateau city dawn daylight decor establish establishing facade large lever lighting lumiere matin soleil sunrise ville wide",
+    "en": {
+      "title": "A city wakes up",
+      "frame": "Use the gate, wall and roof as different depth planes. Protect one dark shape.",
+      "rhythm": "Move light from the entry to the roofs in distinct stages.",
+      "check": "Can you tell what brightens first without the sky visible?"
+    },
+    "fr": {
+      "title": "La ville s’éveille",
+      "frame": "Découpe trois profondeurs avec la porte, le mur et les toits. Garde une masse sombre.",
+      "rhythm": "Décale la lumière du seuil jusqu’aux toits.",
+      "check": "Sais-tu ce qui s’éclaire en premier si tu caches le ciel ?",
+      "labels": [
+        "Portail",
+        "Façade",
+        "Toits"
+      ],
+      "observed": "Un portail bleu éclaire le bas de la place. Un trait doré monte vers l’ouverture centrale. La lumière accroche différentes façades au fil de la montée de caméra."
+    },
+    "offsets": [
+      0,
+      27,
+      55
+    ]
+  },
+  "wing-wipe": {
+    "partner": "follow-the-blue",
+    "keywords": "aile bleu blue butterfly coupe cut natural occlusion papillon raccord transition volet wing wipe",
+    "en": {
+      "title": "Cut behind a wing",
+      "frame": "Let a moving foreground wing cover the cut area. Keep a clear exit side.",
+      "rhythm": "Approach, cover, reveal. Use the covered beat to bridge two shots.",
+      "check": "Does the motion leave the screen in the expected direction?"
+    },
+    "fr": {
+      "title": "Couper derrière l’aile",
+      "frame": "Laisse une aile masquer la zone de coupe au premier plan. Dégage le côté de sortie.",
+      "rhythm": "Approche, couvre puis révèle. Profite du masque pour changer de plan.",
+      "check": "Le mouvement ressort-il du côté attendu ?",
+      "labels": [
+        "Retour",
+        "Approche",
+        "Volet"
+      ],
+      "observed": "Une forme bleue revient près du sceptre, traverse le visage et s’agrandit jusqu’à couvrir l’objectif d’un bord flou."
+    },
+    "offsets": [
+      0,
+      38,
+      48
+    ]
+  },
+  "bow-window": {
+    "partner": "roof-gap",
+    "keywords": "action arc archery bow cible distance distant fenetre line link profondeur silhouette silhouettes spatial staging target window",
+    "en": {
+      "title": "Target through a window",
+      "frame": "Use the bow as a near edge. Keep the distant target in a separate bright area.",
+      "rhythm": "Give the viewer time to read the target before the draw ends.",
+      "check": "Does the bow ever hide the target at the decisive frame?"
+    },
+    "fr": {
+      "title": "La cible dans la fenêtre",
+      "frame": "Cadre l’arc au premier plan. Détache la cible dans une autre zone claire.",
+      "rhythm": "Laisse le public identifier la cible avant la fin de l’armement.",
+      "check": "L’arc masque-t-il la cible à l’image décisive ?",
+      "labels": [
+        "Fenêtre",
+        "Tension",
+        "Cible"
+      ],
+      "observed": "La flèche entre par la gauche. Une silhouette se trouve dans l’ouverture chaude au fond de la cour. Une bande de sol sombre les sépare."
+    },
+    "offsets": [
+      0,
+      34,
+      63
+    ]
+  },
+  "draw-and-release": {
+    "partner": "boot-sync",
+    "keywords": "arc archery band bow bruit corde hand main relacher release shot son sound string sync synchro tir",
+    "en": {
+      "title": "Release the string",
+      "frame": "Frame the string and fingers against a quieter patch beside the eye.",
+      "rhythm": "Mark the last hold, release and first free flight before placing a cue.",
+      "check": "Have you checked the release against an actual recording?"
+    },
+    "fr": {
+      "title": "Lâcher la corde",
+      "frame": "Détache les doigts et la corde sur une zone calme près de l’œil.",
+      "rhythm": "Repère maintien, départ et vol libre avant de placer un son.",
+      "check": "As-tu écouté le départ avec une vraie prise de son ?",
+      "labels": [
+        "Tension",
+        "Lâcher",
+        "Suite"
+      ],
+      "observed": "La corde tendue passe devant l’œil. La clé du lâcher se trouve à la 197. L’arc dégage le regard tandis que le plan devient flou."
+    },
+    "offsets": [
+      0,
+      3,
+      7
+    ]
+  },
+  "arrow-run": {
+    "partner": "canal-takeoff",
+    "keywords": "arrow blur camera file fleche flying mouvement moving pan poursuite pursuit speed suivi tracking travel vitesse",
+    "en": {
+      "title": "Follow the arrow",
+      "frame": "Keep the tip inside a small screen area. Let the walls supply the speed.",
+      "rhythm": "Let the walls move through the frame before revealing the target.",
+      "check": "Compare a fixed view frame by frame. When does the tip leave?"
+    },
+    "fr": {
+      "title": "Suivre la flèche",
+      "frame": "Garde la pointe dans une petite zone. Le défilement des murs donne la vitesse.",
+      "rhythm": "Laisse les murs défiler avant de découvrir la cible.",
+      "check": "En caméra fixe, à quelle image la pointe sort-elle ?",
+      "labels": [
+        "Suivi",
+        "Passage",
+        "Cible"
+      ],
+      "observed": "La pointe orange passe devant les ouvertures bleutées de la halle. Juste avant la coupe, la cible apparaît à droite dans la lumière chaude."
+    },
+    "offsets": [
+      0,
+      5,
+      10
+    ]
+  },
+  "light-crosses": {
+    "partner": "sunrise",
+    "keywords": "cheek contrast contraste eclairage face hall joue light lueur moving ombre reflection reflet rim shadow visage",
+    "en": {
+      "title": "Light crosses a face",
+      "frame": "Keep a dark wall next to the face as a reference for the moving light.",
+      "rhythm": "Let the warm patch cross the gaze before it fades.",
+      "check": "Can you find the path with the projectile off screen?"
+    },
+    "fr": {
+      "title": "Le reflet sur la joue",
+      "frame": "Garde une portion de mur sombre près du visage comme repère.",
+      "rhythm": "Fais passer la zone chaude sur le regard avant son extinction.",
+      "check": "Suis-tu le trajet même quand le projectile est hors champ ?",
+      "labels": [
+        "Repos",
+        "Lueur",
+        "Passage"
+      ],
+      "observed": "La joue à gauche de l’écran se réchauffe en premier. La tache lumineuse glisse vers l’autre œil tandis que la bouche s’ouvre."
+    },
+    "offsets": [
+      0,
+      3,
+      8
+    ]
+  },
+  "boot-sync": {
+    "partner": "draw-and-release",
+    "keywords": "appuis boot bottes decalage feet foley impact marche pas pieds rhythm soles son sound steps sync synchronisation walking",
+    "en": {
+      "title": "Two separate steps",
+      "frame": "Keep the floor line visible behind both heels.",
+      "rhythm": "Identify each contact before placing the two sounds independently.",
+      "check": "Can you hear two placements on the isolated track?"
+    },
+    "fr": {
+      "title": "Deux appuis distincts",
+      "frame": "Garde la ligne du sol visible derrière les deux talons.",
+      "rhythm": "Identifie chaque contact avant de poser les deux sons séparément.",
+      "check": "Est-ce que tu entends les deux appuis sur la piste seule ?",
+      "labels": [
+        "En l’air",
+        "Premier pas",
+        "Appui"
+      ],
+      "observed": "La première botte se pose au premier plan. Le second appui à la 247 stabilise le pivot vers la lame."
+    },
+    "offsets": [
+      0,
+      1,
+      8
+    ]
+  },
+  "afterglow": {
+    "partner": "blade-contact",
+    "keywords": "aftermath braises cool debris ember etincelles fin finish fireworks hit particles particules scatter sparks trace vfx",
+    "en": {
+      "title": "After the hit",
+      "frame": "Hold a patch of wood in frame long enough for the debris to settle.",
+      "rhythm": "Show the strike, spread and cool-down as separate events.",
+      "check": "Is the strike legible when you mute the glow layer?"
+    },
+    "fr": {
+      "title": "Après le choc",
+      "frame": "Garde le bois dans le cadre le temps que les débris retombent.",
+      "rhythm": "Sépare la frappe, la dispersion et le refroidissement.",
+      "check": "Le choc reste-t-il lisible sans la lueur ?",
+      "labels": [
+        "Bois",
+        "Éclats",
+        "Extinction"
+      ],
+      "observed": "La pointe brûlante heurte une planche. Des éclats s’élèvent. Quelques points brillants restent autour de la flèche pendant que la pointe refroidit."
+    },
+    "offsets": [
+      0,
+      5,
+      19
+    ]
+  },
+  "offered-hand": {
+    "partner": "roof-gap",
+    "keywords": "actors clear collision continuite continuity deux grip hand hands lame main path personnages poignet prise prop rescue sauvetage sword two",
+    "en": {
+      "title": "Make room for a hand",
+      "frame": "Keep open space between the hand and the person receiving it. Stage the blade away from that gap.",
+      "rhythm": "Lower the guard, extend the hand and wait for the second person.",
+      "check": "In profile, is the blade clear throughout the reach?"
+    },
+    "fr": {
+      "title": "Dégager la main",
+      "frame": "Dégage un espace entre la main tendue et son destinataire. Écarte la lame.",
+      "rhythm": "Baisse la garde, tends la main et attends que l’autre réponde.",
+      "check": "De profil, la lame reste-t-elle à l’écart pendant le geste ?",
+      "labels": [
+        "Garde",
+        "Main tendue",
+        "Prise"
+      ],
+      "observed": "La lame quitte l’espace entre les visages. Une paume apparaît sous la ligne des regards. Le petit personnage saisit la main."
+    },
+    "offsets": [
+      0,
+      23,
+      33
+    ]
+  }
+}
