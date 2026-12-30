@@ -23,13 +23,13 @@ def sources():
         path = source / key
         if (path.is_symlink() or not path.resolve().is_relative_to(source.resolve())
                 or path.relative_to(source).as_posix() != key or ".." in path.parts
-                or path.suffix not in {".md", ".yaml", ".py", ".json", ".jpg"}
+                or path.suffix not in {".md", ".yaml", ".py", ".json", ".jpg", ".png"}
                 or any(component.startswith(".") for component in Path(key).parts)):
             raise ValueError("Unexpected path in the file list.")
         data = path.read_bytes()
         if hashlib.sha256(data).hexdigest() != digest:
             # A Git client may check out text with Windows line endings.
-            if path.suffix != ".jpg":
+            if path.suffix not in {".jpg", ".png"}:
                 data = data.replace(b"\r\n", b"\n")
             if hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError("Unexpected contents in " + key + ". Start with a clean copy.")

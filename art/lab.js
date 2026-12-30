@@ -3,7 +3,11 @@
 const $=id=>document.getElementById(id);
 const index=Object.fromEntries(MC.shots.map(q=>[q.id,q]));
 const sources=Object.fromEntries(MC.sources.map(q=>[q.id,q.title]));
+for(const [id,row] of Object.entries(Shelf.all)){
+  index[id]=row;sources[id]=row.artist+' · '+row.parent;MC.directions[id]=row.dir;
+}
 const dict={
+  studies:['References','Références'],inspect:['Inspect source','Ouvrir la fiche'],sample:['Sample times may span cuts. Treat the spacing as a test.','Les repères peuvent traverser des coupes. Leur espacement est une piste à tester.'],
   full:['Save these 300 notes and start a new notebook.','Enregistre ces 300 notes et commence un nouveau carnet.'],
   skip:['Go to workspace','Aller au laboratoire'],boards:['Boards','Planches'],scout:['Research','Recherche'],book:['Notebook','Carnet'],
   intro:['01 / Style lab','01 / Atelier de style'],title:['How should the shot feel?','Comment filmer le geste ?'],
@@ -57,7 +61,15 @@ const exist=k=>typeof k==='string'&&Object.hasOwn(index,k);
 const el=(tag,text,cls)=>{const p=document.createElement(tag); if(text!==undefined)p.textContent=text;if(cls)p.className=cls;return p};
 function flash(msg){$('toast').textContent=msg;$('toast').className='on';clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('toast').className='',3400)}
 function action(txt,fn,kind){const a=el('button',txt,kind);a.type='button';a.onclick=fn;return a}
-function pic(row){const a=new Image();a.src=path(row);a.alt=title(row.id)+' · '+sources[row.source]+' · '+row.frames.join(' / ');a.width=3*row.cell[0];a.height=row.cell[1];return a}
+function pic(row){
+ if(row.stills){
+   const strip=el('span',undefined,'threeStills');
+   row.stills.forEach((src,k)=>{
+     const a=new Image();a.src=Shelf.media+src;a.alt=title(row.id)+' · '+row.frames[k];strip.append(a);
+   });
+   return strip;
+ }
+ const a=new Image();a.src=path(row);a.alt=title(row.id)+' · '+sources[row.source]+' · '+row.frames.join(' / ');a.width=3*row.cell[0];a.height=row.cell[1];return a}
 function selectOptions(input,opts){const before=input.value;input.replaceChildren(...opts.map(([k,n])=>new Option(n,k)));if(opts.some(s=>s[0]===before))input.value=before}
 function card(which){
  const row=index[pair[which]],key=which?'rhythm':'frame';
@@ -71,11 +83,23 @@ function card(which){
  row.frames.forEach((f,k)=>caption.append(el('span',String(f)+' · '+cue(row)[k])));
  figure.append(shot,caption);
  box.replaceChildren(hd,figure,el('p',L(row)[key]));
+ if(row.dir){
+   if(which&&!row.detail)box.append(el('p',T('sample'),'trialWarning'));
+   const link=el('a',T('inspect')+' ↗ · '+row.film,'provenance');
+   link.href=Shelf.link(row.id,lang);link.target='_blank';link.rel='noopener noreferrer';
+   box.append(link);
+ }
+}
+function marks(dir,start,fps,scale){
+ if(!Number.isFinite(scale)||scale<.1||scale>8||!Number.isInteger(fps))return [0,0,0];
+ const digits=String(scale).split('.'),pow=10n**BigInt((digits[1]||'').length);
+ const den=pow*BigInt(dir.clock||30),num=BigInt(digits.join(''))*BigInt(fps);
+ return dir.offsets.map(n=>start+Number((2n*BigInt(n)*num+den)/(2n*den)));
 }
 function beats(){
  const start=+$('start').value,fps=+$('fps').value,scale=+$('scale').value;
  const a=index[pair[0]],b=index[pair[1]],dir=MC.directions[b.id];
- const ff=dir.offsets.map(n=>start+Math.round((n*fps*scale)/30+1e-8));
+ const ff=marks(dir,start,fps,scale);
  const demo=a.id==='wing-skim'&&b.id==='crystal-landing',fr=lang==='fr';
  const labels=demo?(fr?['Approche','Contact','Pic de lumière']:['Approach','Contact','Light peak']):(fr?frLabels:enLabels);
  $('fpsTag').textContent=fps+' '+T('fpsUnit');
@@ -94,7 +118,7 @@ function beats(){
  const lead='minecraft-reference-scout',command=(fr?'Utilise ':'Use ')+lead+' · '+(fr?'Essai original':'Original trial');
  const text=[command,T('show'),T('frame')+' · '+L(a).frame,T('rhythm')+' · '+$('compose').textContent,
     fps+' '+T('fpsUnit')+'   '+ff.map((f,j)=>f+' '+labels[j]).join(' → '),
-    T('human')+' · '+L(a).check,T('syntax'),T('origins')+' · '+[a,b].map(q=>q.id+' ['+q.frames.join(', ')+']').join(' / ')].join('\n');
+    T('human')+' · '+L(a).check,T('syntax'),T('origins')+' · '+[a,b].map(q=>q.id+' ['+q.frames.join(', ')+']'+(q.dir?' '+q.artist+' '+q.url:'')).join(' / ')].join('\n');
  $('prompt').value=text;
  current={type:'shot-trial',version:1,pair:[...pair],fps,start,scale,frames:ff,check:L(a).check,prompt:text};
 }
@@ -113,7 +137,11 @@ function gallery(){
 }
 function selectCell(idx){
  cell=(idx+3)%3;$('still').className=['','two','three'][cell];
- const r=index[chosen];$('still').alt=L(r).title+' · '+r.frames[cell];
+ const r=index[chosen];
+ if(r.stills){
+   $('still').className='solo';$('still').src=Shelf.media+r.stills[cell];
+ }
+ $('still').alt=L(r).title+' · '+r.frames[cell];
  Array.from($('nums').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===cell)))
 }
 function openDetail(id){
@@ -179,7 +207,7 @@ function config(n){
  if(!n||!Array.isArray(n.pair)||n.pair.length!==2||!n.pair.every(exist)||n.pair[0]===n.pair[1]||
  !Number.isInteger(n.start)||n.start<1||n.start>1000000||![24,25,30,48,50,60,120].includes(n.fps)||
  !Number.isFinite(n.scale)||n.scale<.1||n.scale>8)throw Error();
- const ff=MC.directions[n.pair[1]].offsets.map(o=>n.start+Math.round(o*n.fps*n.scale/30+1e-8));
+ const ff=marks(MC.directions[n.pair[1]],n.start,n.fps,n.scale);
  if(ff[0]>=ff[1]||ff[1]>=ff[2])throw Error();
  return {pair:[...n.pair],fps:n.fps,scale:n.scale,start:n.start}
 }
@@ -216,6 +244,7 @@ function request(ready){
  }
 }
 function localize(){
+ $('studies').href='studies.html?lang='+lang;
  const fr=lang==='fr';
  document.documentElement.lang=lang;
  document.title=(fr?'Atelier de style':'Style lab')+' · Minecraft Animation Brain';
@@ -267,5 +296,7 @@ $('open').onchange=async()=>{
  }catch{flash(T('bad'))}
  finally{$('open').value=''}
 };
+const initial = new URLSearchParams(location.search), chosenPair=[initial.get('frame'),initial.get('timing')];
+if(chosenPair.every(exist)&&chosenPair[0]!==chosenPair[1])pair=chosenPair;
 localize();
 })();

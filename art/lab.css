@@ -117,3 +117,14 @@ dialog p{margin:13px 0}
 @media(max-width:540px){#gallery{grid-template-columns:minmax(0,1fr)}.filters{flex-wrap:wrap;gap:5px}.cardtop button{padding:7px}.wordmark{font-size:17px}.cardtop h3{font-size:19px}.card .eyebrow{letter-spacing:.025em}figcaption{font-size:11px}.noteFields{flex-wrap:wrap;gap:0}.noteFields>label{width:100%}.actions{gap:6px}.between a{font-size:15px}.wrap{width:93%}button,select{font-size:14px}.cardtop>div{min-width:0}}
 @media(prefers-reduced-motion:no-preference){button,a{transition:background-color .15s ease,border-color .15s ease,color .15s ease}.card,.rowNote{animation:rise .25s both ease-out}@keyframes rise{from{opacity:.7;transform:translateY(5px)}}}
 @media print{body{background:white;color:black}header,footer,.intro,.chapter,.search,#hit,button,a,details,#toast{display:none!important}.layout{display:block}#exercise{position:static}.card,.card p,.card .eyebrow,figcaption{color:black;background:white}.card{break-inside:avoid}#exercise{break-inside:avoid}}
+
+.threeStills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+#cell img.solo{width:100%;transform:none}
+.provenance{display:inline-block;margin-top:7px;color:var(--jade);font-size:14px;text-underline-offset:3px;overflow-wrap:anywhere}
+.card p.trialWarning{color:var(--lime);font-size:14px}
+#studies{color:var(--jade);font-weight:650}
+nav{flex-wrap:wrap}
+@media(max-width:460px){nav{gap:8px}nav a{font-size:12px}#lang{padding:7px}}
+
+.filters,.filters label,.filters select{max-width:100%;min-width:0}
+@media(max-width:420px){.filters,.filters label,.filters select{width:100%}}

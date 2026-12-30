@@ -54,11 +54,16 @@ class Installer(unittest.TestCase):
 
     def test_assets(self):
         for path in self.files:
-            self.assertIn(Path(path).suffix, {".md", ".py", ".json", ".jpg", ".yaml"})
-        self.assertEqual(sum(p.endswith(".jpg") for p in self.files), 22)
+            self.assertIn(Path(path).suffix, {".md", ".py", ".json", ".jpg", ".png", ".yaml"})
+        boards = [p for p in self.files if p.startswith("assets/boards/") and p.endswith(".jpg")]
+        self.assertEqual(len(boards), 22)
+        images = {p for p in self.files if p.endswith((".jpg",".png")) and p not in boards}
+        studies = json.loads((S.parent / "assets/studies/catalog.json").read_text("utf8"))
+        self.assertEqual(images, {"assets/" + p for p in studies["hashes"]})
+        self.assertEqual(len(images), 789)
         for f in self.files:
             raw = (S.parent / f).read_bytes()
-            if not f.endswith(".jpg"):
+            if not f.endswith((".jpg",".png")):
                 raw = raw.replace(b"\r\n", b"\n")
             self.assertEqual(hashlib.sha256(raw).hexdigest(), self.files[f])
 

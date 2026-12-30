@@ -8,6 +8,7 @@ from fractions import Fraction
 from pathlib import Path
 import sys
 
+import references as ref
 from discovery import ENDPOINTS, fetch, links
 from find import board_path, index_file, lookup, words
 from memory import KINDS, private_path, recall, remember
@@ -40,7 +41,7 @@ def library(custom=None):
         refs.update(names)
         for r in own["shots"]:
             k = r["id"]
-            if k in index:
+            if k in index or ref.canonical(k) in ref.records()[1]:
                 raise ValueError("Choose an unused ID for your board.")
             index[k] = r
             sources[k] = custom
@@ -51,7 +52,7 @@ def library(custom=None):
 def study(data, key, lang, detail=True):
     doc, refs, index, plans, sources = data
     if key not in index:
-        raise ValueError("No shot with ID " + key)
+        return ref.study(key, lang, detail)
     r = index[key]
     meta = refs[r["source"]]
     board_path(sources[key], r)
@@ -86,7 +87,7 @@ def beats(card, direction, fps, start, stretch):
     if not 1 <= start <= 1_000_000 or not 1 <= fps <= 240 or not Fraction(1, 10) <= stretch <= 8:
         raise ValueError("Use a positive start, 1–240 fps and 0.1–8 for stretch.")
     if direction:
-        seconds = [Fraction(n, 30) for n in direction["offsets"]]
+        seconds = [Fraction(n, direction.get('clock', 30)) for n in direction["offsets"]]
     else:
         ts = card["seconds"]
         if not ts[0] < ts[1] < ts[2]:
@@ -102,6 +103,11 @@ def beats(card, direction, fps, start, stretch):
 
 def mix(data, frame, rhythm=None, fps=Fraction(30), start=1, stretch=Fraction(1), lang="en"):
     plans = data[3]
+    frame = frame if frame in data[2] else ref.canonical(frame)
+    if rhythm and rhythm not in data[2]:
+        rhythm = ref.canonical(rhythm)
+    if frame not in data[2] or (rhythm and rhythm not in data[2]):
+        plans = ref.directions(plans)
     rhythm = rhythm or plans.get(frame, {}).get("partner")
     if not rhythm or frame == rhythm:
         raise ValueError("Choose a different timing board as the second argument.")
@@ -119,6 +125,9 @@ def mix(data, frame, rhythm=None, fps=Fraction(30), start=1, stretch=Fraction(1)
                   "Fais culminer la lumière après le contact de l’aile. Garde le premier remous au contact.")
     timeline = [{"frame": f, "seconds": round(float((f-1)/fps), 6), "label": t} for f,t in zip(frames,labels)]
     refs = [{k:c[k] for k in ("id","source","credit","frames","seconds","board","library","observed")} for c in (a,b)]
+    for row, card in zip(refs, (a,b)):
+        if card["library"] == "reference":
+            row.update(url=card["url"], basis=card["basis"], channel=card["channel"])
     return dict(status="trial", framing=framing, rhythm=timing, fps=str(fps), timeline=timeline,
                 delay_frames=frames[2]-frames[1], check=check, sources=refs,
                 next_skill=a["skill"], timing_wrap=plans.get(rhythm, {}).get("wrap"))
@@ -138,7 +147,7 @@ def as_text(obj):
         rows = [f"Trial at {obj['fps']} fps", obj["framing"], obj["rhythm"]]
         rows += [f"{q['frame']}  {q['label']}  ({q['seconds']:.3f} s)" for q in obj["timeline"]]
         rows += ["Check · " + obj["check"]]
-        rows += [f"{q['id']} · {q['source']} · {q['frames'] or q['seconds']}" for q in obj["sources"]]
+        rows += [f"{q['id']} · {q['source']} · {q['frames'] or q['seconds']} {q.get('url', '')}".strip() for q in obj["sources"]]
         return "\n".join(rows)
     return "\n".join(f"{k.replace('_',' ')} · {v}" for k,v in obj.items() if v is not None and v != "")
 
@@ -146,21 +155,30 @@ def as_text(obj):
 def options():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("find", "show", "mix", "check", "links", "web", "note", "recall", "replay"):
+    for name in ("find", "refs", "guide", "show", "mix", "check", "links", "web", "note", "recall", "replay"):
         a = sub.add_parser(name)
         a.add_argument("--json", action="store_true", help="Print a structured result.")
         if name == "replay":
             a.add_argument("file", type=Path, help="Read a local shot-trial JSON from the lab.")
         if name in ("find","show","mix","check"):
             a.add_argument("--atlas", type=Path, help="Add your separate personal atlas.json.")
-        if name in ("find","show","mix","check","replay"):
+        if name in ("find","show","mix","check","replay","refs"):
             a.add_argument("--lang", choices=("en","fr"), default="en", help="Direction language. Original notes remain in their source language.")
-        if name in ("find","web","recall"):
+        if name in ("find","web","recall","refs","guide"):
             a.add_argument("--limit", type=int, choices=range(1,9), default=2)
         if name in ("find","links","web"):
             a.add_argument("query")
-        if name == "find":
+        if name in ("find","refs"):
             a.add_argument("--topic")
+        if name == "refs":
+            a.add_argument("query", nargs="?", default="")
+            a.add_argument("--studio", default="", help="Publisher or credited creator.")
+            a.add_argument("--3d", dest="only3d", action="store_true", help="Only shots visually tagged 3D.")
+        if name == "guide":
+            a.add_argument("kind", choices=tuple(ref.KINDS))
+            a.add_argument("query", nargs="?", default="")
+        if name == "check":
+            a.add_argument("--references", action="store_true", help="Check all static references.")
         if name == "show":
             a.add_argument("id")
         if name == "mix":
@@ -190,6 +208,10 @@ def options():
 
 
 def run(a):
+    if a.cmd == "refs":
+        return ref.search(a.query, a.studio, a.topic, a.only3d, a.limit, a.lang)
+    if a.cmd == "guide":
+        return ref.guide(a.kind, a.query, a.limit)
     if a.cmd == "web":
         return fetch(a.provider, a.query, a.limit)
     if a.cmd == "links":
@@ -198,11 +220,11 @@ def run(a):
         return remember(a)
     if a.cmd == "recall":
         if a.book.suffix.lower() == ".json":
-            return recall_lab(a, library()[3])
+            return recall_lab(a, ref.directions(library()[3]))
         return recall(a)
     if a.cmd == "replay":
         data = library()
-        pair, rate, start, scale = trial_values(read_export(a.file, "trial"), data[3])
+        pair, rate, start, scale = trial_values(read_export(a.file, "trial"), ref.directions(data[3]))
         return mix(data, *pair, rate, start, scale, a.lang)
     data = library(a.atlas)
     if a.cmd == "check":
@@ -210,6 +232,8 @@ def run(a):
             study(data, k, a.lang)
             if k in data[3]:
                 mix(data, k, lang=a.lang)
+        if a.references:
+            return ref.audit(data[3])
         return {"status":"OK", "boards":len(data[2]), "exercises":len(data[3])}
     if a.cmd == "find":
         return search(data, a.query, a.topic, a.limit, a.lang)

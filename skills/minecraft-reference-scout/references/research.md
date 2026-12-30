@@ -92,6 +92,22 @@ To revise a choice, add a new entry and include `--replaces` with the earlier ID
 3. Read the actual ZIP listing and open it elsewhere. Check the source history too. Ignoring a file cannot remove a copy already committed.
 4. Keep a creator’s personal decisions separate. The included boards and direction prompts can be used without your notebook.
 
+## Read a published still study
+
+Keep personal projects and reference searches separate. The local command `python scripts/scout.py refs "boat" --studio KAZ` searches the bundled index without contacting a platform. A creator byline is distinct from a publishing channel. Follow the listed credit if attribution matters. Check playback and permissions on the original page before making a public claim.
+
+| Identifier | What to open | Clock |
+| --- | --- | --- |
+| `ref-y6` or `Y6` | One three-cell board. When `strip` is present, match its rows to `beats` from top to bottom. | Seconds in the output, integer milliseconds in the index |
+| `fng-l1` | Three finished stills, an earlier pass matching the middle still and optional controlled renders at the recorded tick | 24 fps, first tick 0 |
+| `blade-contact` | An original three-cell board with project frame numbers | Original exercise offsets at 30 fps |
+
+Use `python scripts/scout.py guide studio kaz` to see one approach to staging. The guide separates a visible observation from proposals for model detail, set, motion and review. Use `guide pair` to compare two directors or `guide practice 161` for controlled tests with an original character.
+
+For a new shot, subtract the first source mark from every source mark. Multiply each offset by the output frame rate and stretch, divide by the source clock, round each result to the nearest whole frame with halves up, then add the one-based starting frame. This avoids accumulating error by rounding individual intervals. When two marks collapse onto one frame, increase the frame rate or stretch.
+
+The full offline archive includes `studies.html`. Pin a timing board before choosing the framing board. Open the pair in the style lab and review the trial at playback speed. If the interval spans several edits, try a shorter stretch and explain the reason. Use the visible order of events without assuming an original camera path.
+
 ## Move between the browser and the terminal
 
 In the extracted kit, open `index.html`. **Save trial** writes `shot-trial.json`. **Save notebook** writes `shot-notebook.json` with all projects currently in this tab. Move those exports into your own folder and keep them private. To use either file from this skill, run the following with the actual paths and the project name you entered.
@@ -105,4 +121,4 @@ python scripts/scout.py mix wing-skim crystal-landing --fps 60 --stretch 1.25 --
 - `replay` uses the two board IDs, rate, start and stretch. It recalculates the timeline from the shared boards. It ignores any saved prompt text and never executes it.
 - `recall` reads a browser notebook as a snapshot. The command-line notebook uses a separate JSONL history with sources, IDs and revisions. `note` appends only to that history.
 - **Open JSON** in the lab loads a trial or merges notebook entries into this tab. Duplicate entries appear once. The lab accepts up to 300 notes per notebook. Loading a trial leaves existing notes alone.
-- For an exercise saved by `mix`, the lab supports two built-in boards, a decimal stretch and a whole frame rate of 24, 25, 30, 48, 50, 60 or 120. A CLI-only plan using personal boards or a fractional frame rate stays usable as a plain JSON shot sheet. Share only what you mean to send.
+- For an exercise saved by `mix`, the lab supports two distinct original or reference boards, a decimal stretch and a whole frame rate of 24, 25, 30, 48, 50, 60 or 120. A CLI-only plan using personal boards or a fractional frame rate stays usable as a plain JSON shot sheet. Share only what you mean to send.

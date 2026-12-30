@@ -38,7 +38,7 @@ def trial_values(row, directions):
 
 
 def portable(study, pair, rate, start, stretch):
-    if rate not in RATES or not all(q["library"] == "built-in" for q in study["sources"]):
+    if rate not in RATES or not all(q["library"] in ("built-in", "reference") for q in study["sources"]):
         return study
     # Do not flatten fractional rates or a stretch at a rounding boundary.
     scale = float(stretch)
@@ -69,7 +69,7 @@ def recall_lab(args, directions):
         if args.decisions and kind == "trial":
             continue
         offsets = directions[pair[1]]["offsets"]
-        markers = [start + math.floor(Fraction(n, 30) * fps * scale + Fraction(1, 2)) for n in offsets]
+        markers = [start + math.floor(Fraction(n, directions[pair[1]].get("clock",30)) * fps * scale + Fraction(1, 2)) for n in offsets]
         if not markers[0] < markers[1] < markers[2]:
             raise ValueError("These frames overlap.")
         note = plain(row["why"], 500)

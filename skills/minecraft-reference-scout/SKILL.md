@@ -20,6 +20,25 @@ python scripts/scout.py show crystal-landing
 python scripts/scout.py mix wing-skim crystal-landing --fps 30 --start 1 --lang fr
 ```
 
+## Named studies in the private reference room
+
+Use `refs` when an artist, film, style or visual problem matters. Use `find` for the 22 original boards and a personal atlas. Limit the initial read to two results. Open the images returned by the script relative to `assets/` and keep public credits attached to each observation. Consult `guide studio`, `guide subject`, `guide pair` or `guide practice` for a particular question. The source notes in the wider index are in French. Explain them in the user's language.
+
+```sh
+python scripts/scout.py refs "rune light" --studio FNG
+python scripts/scout.py refs "crowd" --3d
+python scripts/scout.py show fng-l1 --lang fr
+python scripts/scout.py guide subject pnj --limit 1
+python scripts/scout.py guide studio mojang --limit 1
+python scripts/scout.py show R1
+python scripts/scout.py mix blade-contact fng-a3 --fps 30 --start 152
+```
+
+- `show F1` or `show ref-f1` returns one film survey. Source times are seconds from zero. The three samples can cross cuts. If a strip is present, read it from top to bottom with the returned beat captions.
+- `show fng-l1` returns three finished stills and one earlier pass matching the middle instant. Some studies include two controlled renders per test. Check the test tick before pairing images. Label those reconstructions explicitly. Never infer the author's settings, rig, sounds or individual contribution from a picture.
+- For a timing study use the exact source clock. The lab converts 24 fps close studies, millisecond survey marks and 30 fps practice boards independently. Use one-based output frames. Distinguish a trial from an approved result.
+- Ask which part of the image must read, then try the least detail that supports it. For a tool, inspect elbow, wrist and grip in profile and projection with `minecraft-pose-check`. For a crowd, check the lead silhouette, delays and foot plants. Leave external reference images and drafts out of public production outputs unless the user has cleared them.
+
 ## Research outside the kit
 
 When the user asks for new public references, actually search. Use a connected web search tool if available. Search the action, then a contrasting solution. Cross-check a creator's own source page, title and credit. If a browser or a video viewer can inspect playback, record an exact time. Never infer shot details from a title, description, thumbnail or transcript.

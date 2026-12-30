@@ -6,7 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CerealesMC/minecraft-animation-brain/releases/download/v1.0.0/minecraft-animation-brain.zip"><strong>Download the lab</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/CerealesMC/minecraft-animation-brain/releases/download/v1.1.0/minecraft-animation-brain.zip"><strong>Download the lab</strong></a> &nbsp;·&nbsp;
+  <a href="studies/README.md">Reference room</a> &nbsp;·&nbsp;
   <a href="#first-exercise">First exercise</a> &nbsp;·&nbsp;
   <a href="gallery/README.md">22 boards</a> &nbsp;·&nbsp;
   <a href="#install">Install</a> &nbsp;·&nbsp;
@@ -17,13 +18,31 @@
 
 ![Four studies of a hammer strike, low flight, a turn and a parry.](art/workshop.jpg)
 
-The **brain** is a small collection of annotated shot boards, a search tool and a notebook you control. Give it an action such as “skim the water”. It finds a framing example, suggests a timing study and gives you three frames to try. Review your own shot and save the choice that worked. A later session can look up that decision by project.
+The **brain** is a collection of annotated shot boards, a search tool and a notebook you control. Give it an action such as “skim the water”. It finds a framing example, suggests a timing study and gives you three frames to try. Review your own shot and save the choice that worked. A later session can look up that decision by project.
 
-This is the reference companion to [Minecraft Animation Skills](https://github.com/CerealesMC/minecraft-animation-skills). That kit has 14 production skills, Blender exercises and After Effects tools. **Reference Scout** is a separate skill in this repository. Both kits share the same 22 boards and shot IDs.
+This is the reference companion to [Minecraft Animation Skills](https://github.com/CerealesMC/minecraft-animation-skills). That kit has 15 production skills, Blender exercises and After Effects tools. **Reference Scout** is a separate skill in this repository. Both kits share 22 original boards and shot IDs. Named reference studies live in this private collection.
+
+## Reference room
+
+[**Browse the 617 sources on GitHub →**](studies/README.md) · [FNG / Atmos](studies/fng.md) · [40 styles](studies/studios.md) · [46 comparisons](studies/pairs.md) · [Model and light tests](studies/practice.md)
+
+| First pass | Finished edit |
+| --- | --- |
+| ![Glove and cheek before compositing](skills/minecraft-reference-scout/assets/studies/fng/F3-0899-first.jpg) | ![Glove and cheek in the finished film](skills/minecraft-reference-scout/assets/studies/fng/F3-0899-edit.jpg) |
+
+**FNG / Atmos · [AkumaMC Summer](https://www.youtube.com/watch?v=moitbccTMok&t=37s) · 00:37.458.** Trace the edge of the glove. Which surfaces receive the cyan light before the wider glow appears?
+
+Open `studies.html` after extracting the full ZIP. Move the divider, switch to **± Character lights**, then try **Three moments**. The A/B tests use separate controlled renders. The film stills, first passes and proposed exercises have distinct labels.
+
+1. Search by artist, action or ID. Try **FNG**, **Y6** for KAZ’s boat or **R1** for RedOpera’s crowd.
+2. Click **Pin timing** on a board. Choose a different board for framing and click **Mix these boards**. Set your own frame rate and starting frame.
+3. Test the three markers with your own rig. The 44 [breakdowns](studies/timing.md) help check the order of a gesture. Survey stills can span cuts. Check playback before adopting any timing.
+
+The browser interface and all 22 FNG close studies work in English and French. The larger [publisher index](studies/README.md#by-publisher) and [subject notes](studies/subjects.md) keep their French field observations. Creator links open only on request. These reference images are for private study. Review redistribution permissions before making the collection public.
 
 ## First exercise
 
-1. **[Download the full ZIP](https://github.com/CerealesMC/minecraft-animation-brain/releases/download/v1.0.0/minecraft-animation-brain.zip)** and extract the folder. Open `index.html` locally in a modern browser. The lab works offline. Choose **FR** for French. On GitHub, read the [illustrated gallery](gallery/README.md) without installing anything.
+1. **[Download the full ZIP](https://github.com/CerealesMC/minecraft-animation-brain/releases/download/v1.1.0/minecraft-animation-brain.zip)** and extract the folder. Open `index.html` locally in a modern browser. The lab works offline. Choose **FR** for French. On GitHub, read the [illustrated gallery](gallery/README.md) without installing anything.
 2. **Search for `low flight` or `vol au ras de l’eau`.** The default pair uses a wing under a bridge and a glowing crystal. Click a board and step through its three pictures using the left and right arrows.
 3. **Try a cut.** Leave the rate at 30 fps, the start at 1 and stretch at 1. The lab puts the approach on **1**, contact on **16** and a light peak on **29**. Choose **Copy prompt** to take the exercise into your assistant.
 4. **Compare two versions.** In A, let the water brighten on contact. In B, delay the brightest point by 13 frames. Keep the first ripple on contact in both. Watch once at normal speed. Can you tell what touched the surface before the light draws your eye?
@@ -66,7 +85,7 @@ python install.py --target both
 
 The installer checks the [file list](skill-files.json). It skips existing folders in `~/.agents/skills` and `~/.claude/skills`. Use `--project "/path/to/an-existing-project"` to install in that project. Back up your own edits before moving a previous version out of the search path. Start a fresh session to discover newly installed skills.
 
-For clients that accept individual skills, choose [the single skill ZIP](https://github.com/CerealesMC/minecraft-animation-brain/releases/download/v1.0.0/minecraft-reference-scout.zip) or build one with `python install.py --zip-dir uploads`. The standalone ZIP contains the skill, its scripts, notes and boards. The full ZIP also includes the interactive lab.
+For clients that accept individual skills, choose [the single skill ZIP](https://github.com/CerealesMC/minecraft-animation-brain/releases/download/v1.1.0/minecraft-reference-scout.zip) or build one with `python install.py --zip-dir uploads`. The standalone ZIP contains the skill, its scripts, notes and boards. The full ZIP also includes the interactive lab.
 
 ## Research
 
@@ -80,10 +99,26 @@ Make a three-beat test at 30 fps. Tell me what to watch in playback.
 Keep the exercise local and use original designs.
 ```
 
+### Ask for a credited example
+
+From the installed skill folder, try the following commands. The default search returns two examples. `--studio` filters credited names. `--3d` keeps entries visually classified as 3D.
+
+```sh
+python scripts/scout.py refs "FNG rune light"
+python scripts/scout.py refs "boat" --studio KAZ --limit 1
+python scripts/scout.py show fng-a3 --lang fr
+python scripts/scout.py guide subject pnj --limit 1
+python scripts/scout.py mix blade-contact fng-a3 --fps 30 --start 152
+python scripts/scout.py check --references
+```
+
+**Worked test.** A strike in `fng-a3` has selected marks at 1154, 1157 and 1164 on a 24 fps source. The intervals are 3 and 7 ticks. Retiming the offsets from the first mark yields **152, 156 and 165** at 30 fps. Try that spacing with the framing of `blade-contact`. These are proposed keys for a new shot. They do not describe the keyframes of either project. Check the hand and elbow with [Pose Check](https://github.com/CerealesMC/minecraft-animation-skills#check-a-wrist) before adding sparks.
+
 ### Stay offline or look outside the collection
 
 | Mode | What happens |
 | --- | --- |
+| **Refs** | Search 617 publications and 22 close studies by publisher, visible action or ID. **Guide** connects studies to model tests and decisions about staging. |
 | **Find** | A bilingual keyword index returns up to two matches by default. **Show** opens one study. **Mix** uses the first board for framing and the spacing of the second for timing. |
 | **Prepare links** | The browser and `links` prepare search links locally. Opening a link sends the search terms to that service. |
 | **Discover** | Ask a web-enabled assistant to search a specific action. The optional `web` command queries PeerTube through Sepia Search, Openverse for stills, or YouTube with your own `YOUTUBE_API_KEY` environment variable. |
@@ -161,6 +196,6 @@ Run `python -m unittest discover -s tests -v` in the root. The tests use tempora
 
 </details>
 
-Study boards and tools by [CerealesMC](https://github.com/CerealesMC). Credit the creators of any references you add and check the rights for the way you plan to use them. Independent project. Unaffiliated with Mojang or Microsoft.
+Original exercises, annotations and tools by [CerealesMC](https://github.com/CerealesMC). Credit the creators of any references you add and check the rights for the way you plan to use them. Independent project. Unaffiliated with Mojang or Microsoft.
 
 If the lab helped you fix a shot, leave a star on [GitHub](https://github.com/CerealesMC/minecraft-animation-brain). ★
