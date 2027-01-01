@@ -498,6 +498,8 @@ Look up `wing-wipe` in the [style lab](../index.html) after extracting the downl
 
 A walker shows one duckling a silly step. Five more try it behind his back. Follow the transfer of weight, then the transfer of attention. All six boards use 60 fps.
 
+*À la file* uses [Rio’s Simplified MC Rig](https://riostarlin.gumroad.com/l/twbjuh) by Rio Starlin ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We adapted the Maya model and eye sprites for Blender and rebuilt the controls.
+
 ### Follow the loaded edge
 
 ![À la file · 21 Heel · 32 Pass · 44 Transfer](../skills/minecraft-reference-scout/assets/boards/sole-roll.jpg)

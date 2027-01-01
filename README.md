@@ -73,6 +73,8 @@ The experiment translates the gaps of **15** and **13** source frames to a new s
 
 ![The eyes shift first in À la file](skills/minecraft-reference-scout/assets/boards/soft-glance.jpg)
 
+*À la file* uses [Rio’s Simplified MC Rig](https://riostarlin.gumroad.com/l/twbjuh) by Rio Starlin ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We adapted the Maya model and eye sprites for Blender and rebuilt the controls.
+
 **What you can see.** At 535 the character is watching a nearby bird. At 550 the gaze has shifted. At 563 the head follows. Look at the corner of the mouth as well as the pupils. The [group](skills/minecraft-reference-scout/assets/boards/passing-the-step.jpg) answers in stages.
 
 **What to try.** Use this framing and borrow the spacing from [a planted step](skills/minecraft-reference-scout/assets/boards/sole-roll.jpg). Run these commands in the repository root.

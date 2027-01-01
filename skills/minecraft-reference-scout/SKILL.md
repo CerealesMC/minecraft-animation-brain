@@ -43,6 +43,8 @@ python scripts/scout.py mix blade-contact fng-a3 --fps 30 --start 152
 
 Use `soft-glance` to compare eyes, head and mouth. Check that the next cut reveals something on the side of the new gaze. Pair `duck-echo` with `passing-the-step` to separate the leader, the imitation and the recovery. Try `last-in-line` for a following camera or `warm-turn` for the lit side of a face. The six *À la file* studies run at 60 fps.
 
+*À la file* uses [Rio’s Simplified MC Rig](https://riostarlin.gumroad.com/l/twbjuh) by Rio Starlin ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We adapted the Maya model and eye sprites for Blender and rebuilt the controls. When you use another rig, transfer the timing and check the eye direction in the shot camera.
+
 ```sh
 python scripts/scout.py mix soft-glance sole-roll --fps 30 --start 1
 ```
