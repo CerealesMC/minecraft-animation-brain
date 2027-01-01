@@ -6,10 +6,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CerealesMC/minecraft-animation-brain/releases/download/v1.1.0/minecraft-animation-brain.zip"><strong>Download the lab</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/CerealesMC/minecraft-animation-brain/archive/refs/heads/main.zip"><strong>Download the lab</strong></a> &nbsp;·&nbsp;
   <a href="studies/README.md">Reference room</a> &nbsp;·&nbsp;
   <a href="#first-exercise">First exercise</a> &nbsp;·&nbsp;
-  <a href="gallery/README.md">22 boards</a> &nbsp;·&nbsp;
+  <a href="gallery/README.md">28 boards</a> &nbsp;·&nbsp;
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#research">Research</a> &nbsp;·&nbsp;
   <a href="#your-notebook">Notebook</a> &nbsp;·&nbsp;
@@ -20,7 +20,7 @@
 
 The **brain** is a collection of annotated shot boards, a search tool and a notebook you control. Give it an action such as “skim the water”. It finds a framing example, suggests a timing study and gives you three frames to try. Review your own shot and save the choice that worked. A later session can look up that decision by project.
 
-This is the reference companion to [Minecraft Animation Skills](https://github.com/CerealesMC/minecraft-animation-skills). That kit has 15 production skills, Blender exercises and After Effects tools. **Reference Scout** is a separate skill in this repository. Both kits share 22 original boards and shot IDs. Named reference studies live in this private collection.
+This is the reference companion to [Minecraft Animation Skills](https://github.com/CerealesMC/minecraft-animation-skills). That kit has 15 skills, Blender exercises and After Effects tools. **Reference Scout** is a separate skill in this repository. Both kits share 28 original boards and shot IDs. Named reference studies live in this private collection.
 
 ## Reference room
 
@@ -42,7 +42,7 @@ The browser interface and all 22 FNG close studies work in English and French. T
 
 ## First exercise
 
-1. **[Download the full ZIP](https://github.com/CerealesMC/minecraft-animation-brain/releases/download/v1.1.0/minecraft-animation-brain.zip)** and extract the folder. Open `index.html` locally in a modern browser. The lab works offline. Choose **FR** for French. On GitHub, read the [illustrated gallery](gallery/README.md) without installing anything.
+1. **[Download the full ZIP](https://github.com/CerealesMC/minecraft-animation-brain/archive/refs/heads/main.zip)** and extract the folder. Open `index.html` locally in a modern browser. The lab works offline. Choose **FR** for French. On GitHub, read the [illustrated gallery](gallery/README.md) without installing anything.
 2. **Search for `low flight` or `vol au ras de l’eau`.** The default pair uses a wing under a bridge and a glowing crystal. Click a board and step through its three pictures using the left and right arrows.
 3. **Try a cut.** Leave the rate at 30 fps, the start at 1 and stretch at 1. The lab puts the approach on **1**, contact on **16** and a light peak on **29**. Choose **Copy prompt** to take the exercise into your assistant.
 4. **Compare two versions.** In A, let the water brighten on contact. In B, delay the brightest point by 13 frames. Keep the first ripple on contact in both. Watch once at normal speed. Can you tell what touched the surface before the light draws your eye?
@@ -69,6 +69,21 @@ The experiment translates the gaps of **15** and **13** source frames to a new s
 
 </details>
 
+## Read a turn at two frame rates
+
+![The eyes shift first in À la file](skills/minecraft-reference-scout/assets/boards/soft-glance.jpg)
+
+**What you can see.** At 535 the character is watching a nearby bird. At 550 the gaze has shifted. At 563 the head follows. Look at the corner of the mouth as well as the pupils. The [group](skills/minecraft-reference-scout/assets/boards/passing-the-step.jpg) answers in stages.
+
+**What to try.** Use this framing and borrow the spacing from [a planted step](skills/minecraft-reference-scout/assets/boards/sole-roll.jpg). Run these commands in the repository root.
+
+```sh
+python skills/minecraft-reference-scout/scripts/scout.py find "caneton imitation"
+python skills/minecraft-reference-scout/scripts/scout.py mix soft-glance sole-roll --fps 30 --start 1
+```
+
+The walk samples are **21, 32, 44 at 60 fps**. The lab subtracts the first sample, converts the elapsed time and rounds on the target grid. The test lands on **1, 7, 13 at 30 fps**. Pin timing in the offline reader to try it with your own shot. Watch the test in motion before saving a decision.
+
 ## Install
 
 The browser lab needs no Python, login or running server. For the skill or terminal tools, use Python 3.10 or later. Run these commands beside `install.py` after extracting the full kit. Use `python3` if that is the name on your system.
@@ -85,7 +100,7 @@ python install.py --target both
 
 The installer checks the [file list](skill-files.json). It skips existing folders in `~/.agents/skills` and `~/.claude/skills`. Use `--project "/path/to/an-existing-project"` to install in that project. Back up your own edits before moving a previous version out of the search path. Start a fresh session to discover newly installed skills.
 
-For clients that accept individual skills, choose [the single skill ZIP](https://github.com/CerealesMC/minecraft-animation-brain/releases/download/v1.1.0/minecraft-reference-scout.zip) or build one with `python install.py --zip-dir uploads`. The standalone ZIP contains the skill, its scripts, notes and boards. The full ZIP also includes the interactive lab.
+For clients that accept individual skills, run `python install.py --zip-dir uploads`. The standalone ZIP contains the skill, its scripts, notes and boards. The [full ZIP](https://github.com/CerealesMC/minecraft-animation-brain/archive/refs/heads/main.zip) also includes the interactive lab.
 
 ## Research
 
@@ -187,7 +202,7 @@ Read one section while working on a shot. Each check has a purpose and a way to 
 | Test contact, flash and sound separately | [Effects and sound](skills/minecraft-reference-scout/references/cinematics.md#effects-and-sound) |
 | Decide which choices belong in the next shot | [Finding your style](skills/minecraft-reference-scout/references/cinematics.md#finding-your-style) |
 
-For a hands-on follow-up, open the [four motion studies](https://github.com/CerealesMC/minecraft-animation-skills/tree/main/examples/motion-studies) and edit a pose or a timing curve. To review the assistant instructions, open [SKILL.md](skills/minecraft-reference-scout/SKILL.md).
+For a hands-on follow-up, open the [six motion studies](https://github.com/CerealesMC/minecraft-animation-skills/tree/main/examples/motion-studies) and edit a pose or a timing curve. Try `glance` for the eye lead and `stride` for the change of support. To review the assistant instructions, open [SKILL.md](skills/minecraft-reference-scout/SKILL.md).
 
 <details>
 <summary><strong>Check a local copy</strong></summary>

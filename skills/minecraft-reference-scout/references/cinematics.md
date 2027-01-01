@@ -2,7 +2,7 @@
 
 [Action and space](#action-and-space) · [Camera and cuts](#camera-and-cuts) · [Timing and acting](#timing-and-acting) · [Blocks and light](#blocks-and-light) · [Effects and sound](#effects-and-sound) · [Finding your style](#finding-your-style)
 
-Pick the section that matches the problem. These exercises use the four in-house studies in [the atlas](../assets/atlas.json). They are starting points for original scenes. Each project needs its own answer.
+Pick the section that matches the problem. These exercises use the five in-house projects in [the atlas](../assets/atlas.json). They are starting points for original scenes. Each project needs its own answer.
 
 ## Action and space
 
@@ -40,6 +40,16 @@ At a constant rate, the start of frame `f` is `(f − 1) / fps` seconds. Between
 5. **Loop through the seam.** For [the forge](../assets/boards/forge-loop.jpg), read 171, 180 and 4 as 171, 180 and 184 on an unwrapped chart. Watch the velocity through the join. Render a single cycle without repeating its first pose at the end.
 
 **Experiment** · In [the offered hand](../assets/boards/offered-hand.jpg), separate the reach from the blade. Record two tests, wrist grip and weapon clearance. On the early version the blade met the head on frames 356–364. The correction took the weapon outside the reach. A start and end pose alone would have missed nine intervening frames.
+
+### Moving attention through a shot
+
+Use these boards for a three-pass exercise. The six *À la file* studies use 60 fps. The samples identify poses. Watch your own test in motion to judge timing.
+
+1. **Follow the gaze.** Compare [535, 550 and 563](../assets/boards/soft-glance.jpg). Cover the mouth. Can you tell where the eyes move? Leave a brief hold on the first target after a blink. Turn the head a few frames after the eyes. Introduce the new subject on the expected side of the next cut.
+2. **Keep the weight believable.** Follow the supporting shoe in [the walk](../assets/boards/sole-roll.jpg). Track the same point until its edge leaves the floor. On [the imitation](../assets/boards/duck-echo.jpg), mark when the body dips, the foot lifts and the wing opens. Give the student a recovery of its own.
+3. **Hand the action to the group.** Pick out two separate responses in [the line](../assets/boards/passing-the-step.jpg). Keep the least confident follower in view as the camera moves [toward the finish](../assets/boards/last-in-line.jpg). Scrub the edges at each entrance, then switch to grayscale to check [the light on the face](../assets/boards/warm-turn.jpg).
+
+If you have the motion templates, use `glance` to move the head keys relative to the eyes and `stride` to compare heel and toe contacts on the ground. Both exercises use their own geometry. Transfer the elapsed intervals to your rig and inspect the picture again.
 
 ## Blocks and light
 

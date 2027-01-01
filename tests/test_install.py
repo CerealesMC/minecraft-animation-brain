@@ -36,7 +36,7 @@ class Installer(unittest.TestCase):
             self.assertEqual(expected, actual)
             r = sp.run([sys.executable, "-B", skill / "scripts/scout.py", "check", "--json"],
                        capture_output=True, check=True, timeout=25)
-            self.assertEqual(json.loads(r.stdout)["boards"], 22)
+            self.assertEqual(json.loads(r.stdout)["boards"], 28)
         note = self.temp / ".agents" / "skills" / NAME / "SKILL.md"
         note.write_text("Local changes", "utf8")
         self.install(*opts)
@@ -56,7 +56,7 @@ class Installer(unittest.TestCase):
         for path in self.files:
             self.assertIn(Path(path).suffix, {".md", ".py", ".json", ".jpg", ".png", ".yaml"})
         boards = [p for p in self.files if p.startswith("assets/boards/") and p.endswith(".jpg")]
-        self.assertEqual(len(boards), 22)
+        self.assertEqual(len(boards), 28)
         images = {p for p in self.files if p.endswith((".jpg",".png")) and p not in boards}
         studies = json.loads((S.parent / "assets/studies/catalog.json").read_text("utf8"))
         self.assertEqual(images, {"assets/" + p for p in studies["hashes"]})

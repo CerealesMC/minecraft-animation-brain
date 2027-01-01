@@ -22,7 +22,7 @@ python scripts/scout.py mix wing-skim crystal-landing --fps 30 --start 1 --lang 
 
 ## Named studies in the private reference room
 
-Use `refs` when an artist, film, style or visual problem matters. Use `find` for the 22 original boards and a personal atlas. Limit the initial read to two results. Open the images returned by the script relative to `assets/` and keep public credits attached to each observation. Consult `guide studio`, `guide subject`, `guide pair` or `guide practice` for a particular question. The source notes in the wider index are in French. Explain them in the user's language.
+Use `refs` when an artist, film, style or visual problem matters. Use `find` for the 28 original boards and a personal atlas. Limit the initial read to two results. Open the images returned by the script relative to `assets/` and keep public credits attached to each observation. Consult `guide studio`, `guide subject`, `guide pair` or `guide practice` for a particular question. The source notes in the wider index are in French. Explain them in the user's language.
 
 ```sh
 python scripts/scout.py refs "rune light" --studio FNG
@@ -36,8 +36,18 @@ python scripts/scout.py mix blade-contact fng-a3 --fps 30 --start 152
 
 - `show F1` or `show ref-f1` returns one film survey. Source times are seconds from zero. The three samples can cross cuts. If a strip is present, read it from top to bottom with the returned beat captions.
 - `show fng-l1` returns three finished stills and one earlier pass matching the middle instant. Some studies include two controlled renders per test. Check the test tick before pairing images. Label those reconstructions explicitly. Never infer the author's settings, rig, sounds or individual contribution from a picture.
-- For a timing study use the exact source clock. The lab converts 24 fps close studies, millisecond survey marks and 30 fps practice boards independently. Use one-based output frames. Distinguish a trial from an approved result.
+- For a timing study use the exact source clock. The lab converts 24 fps close studies, millisecond survey marks and practice boards at 30 or 60 fps independently. Use one-based output frames. Distinguish a trial from an approved result.
 - Ask which part of the image must read, then try the least detail that supports it. For a tool, inspect elbow, wrist and grip in profile and projection with `minecraft-pose-check`. For a crowd, check the lead silhouette, delays and foot plants. Leave external reference images and drafts out of public production outputs unless the user has cleared them.
+
+### Test a delayed response
+
+Use `soft-glance` to compare eyes, head and mouth. Check that the next cut reveals something on the side of the new gaze. Pair `duck-echo` with `passing-the-step` to separate the leader, the imitation and the recovery. Try `last-in-line` for a following camera or `warm-turn` for the lit side of a face. The six *À la file* studies run at 60 fps.
+
+```sh
+python scripts/scout.py mix soft-glance sole-roll --fps 30 --start 1
+```
+
+This trial uses the framing idea from the first board and timing from the second. The planted step at 21, 32 and 44 becomes a new exercise at 1, 7 and 13. At 60 fps with the same start it would be 1, 12 and 24. Keep the source frames with the result so the user can check your calculation.
 
 ## Research outside the kit
 

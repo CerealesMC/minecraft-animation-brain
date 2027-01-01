@@ -593,5 +593,173 @@
       23,
       33
     ]
+  },
+  "sole-roll": {
+    "partner": "boot-sync",
+    "keywords": "appui boot demarche drift feet foot glissement heel jambe leg marche pas plant pointe rolling semelle sole stride talon toe walk walking weight",
+    "en": {
+      "title": "Follow the loaded edge",
+      "frame": "Leave the whole sole and a fixed ground mark in frame as the hips travel past.",
+      "rhythm": "Move the free foot quickly through the middle. Spend a little longer near full extension.",
+      "check": "Does the ground contact stay continuous as the free boot passes under the hips?"
+    },
+    "fr": {
+      "title": "Du talon à la pointe",
+      "frame": "Garde la semelle et un repère fixe au sol pendant que le bassin avance.",
+      "rhythm": "Fais passer le pied libre rapidement sous le corps. Laisse un peu de temps en extension.",
+      "check": "Le pied porteur garde-t-il le contact quand la jambe libre passe sous le bassin ?",
+      "labels": [
+        "Talon",
+        "Passage",
+        "Transfert"
+      ],
+      "observed": "Les jambes écartées en 21 se rapprochent en 32 puis se séparent en ordre inverse en 44. Le haut du corps poursuit sa course."
+    },
+    "clock": 60,
+    "offsets": [
+      0,
+      11,
+      23
+    ]
+  },
+  "warm-turn": {
+    "partner": "soft-glance",
+    "keywords": "birch bounce cheek clearing contrast daylight eclairage eye light lighting lumiere ombre regard shadow soleil sousbois sun visage",
+    "en": {
+      "title": "Keep the eyes in the light",
+      "frame": "Hold the lowering face clear of the dark line of the bank. Keep an eye and the far cheek distinct.",
+      "rhythm": "Let the face turn toward its target, then lower the shoulders. Keep the key light fixed throughout.",
+      "check": "Can you read both the gaze and the contact shadow in a small grayscale view?"
+    },
+    "fr": {
+      "title": "Suivre le regard dans l’ombre",
+      "frame": "Dégage le visage de la ligne sombre de la rive. Garde une différence entre les deux joues.",
+      "rhythm": "Tourne le regard vers sa cible avant d’abaisser les épaules. Garde la direction du soleil.",
+      "check": "Est-ce que le regard et l’ombre au sol restent lisibles en petit, en niveaux de gris ?",
+      "labels": [
+        "Profil",
+        "Rotation",
+        "Inclinaison"
+      ],
+      "observed": "Le marcheur présente son profil au soleil. Il se tourne puis se penche vers le caneton. Les deux faces de la tête restent distinctes."
+    },
+    "clock": 60,
+    "offsets": [
+      0,
+      34,
+      64
+    ]
+  },
+  "duck-echo": {
+    "partner": "sole-roll",
+    "keywords": "acting aile anticipation balance bird caneton duck duckling equilibre imitation imiter mimic oiseau patte poussin waddle weight wing",
+    "en": {
+      "title": "Let the little one wobble",
+      "frame": "Keep a strip of ground below the fixed foot. Frame the beak, raised foot and wing as three separate shapes.",
+      "rhythm": "Compress before the kick, lift the wing to catch the body and hold the recovery long enough to read.",
+      "check": "Can you see the planted foot and the recovery when the sound is off?"
+    },
+    "fr": {
+      "title": "Imiter et vaciller",
+      "frame": "Garde du sol sous la patte en appui. Détache le bec, la patte levée et l’aile.",
+      "rhythm": "Tasse le corps, lance la patte puis déplie l’aile pour retrouver l’équilibre. Laisse le temps de lire le rattrapage.",
+      "check": "La patte porteuse et le retour en équilibre se voient-ils sans le son ?",
+      "labels": [
+        "Élan",
+        "Patte levée",
+        "Déséquilibre"
+      ],
+      "observed": "Le bec descend, une patte part en avant et une aile se déplie. En 476, le caneton s’incline de nouveau sur une seule patte."
+    },
+    "clock": 60,
+    "offsets": [
+      0,
+      14,
+      27
+    ]
+  },
+  "soft-glance": {
+    "partner": "passing-the-step",
+    "keywords": "acting blink clignement expression eyebrows eyes face gaze glance grimace head louche pupil pupilles reaction regard smile sourire visage yeux",
+    "en": {
+      "title": "Change the target of the gaze",
+      "frame": "Leave room on the side of the next sound. Keep both eyes visible as the head tilts.",
+      "rhythm": "Hold a small smile, move the gaze, then let the head and mouth respond.",
+      "check": "Can a viewer point toward the new target before the next cut?"
+    },
+    "fr": {
+      "title": "Changer de cible",
+      "frame": "Laisse de la place du côté du prochain bruit. Les deux yeux restent visibles pendant l’inclinaison.",
+      "rhythm": "Garde un sourire discret, décale le regard puis laisse la tête et la bouche réagir.",
+      "check": "Peut-on montrer la nouvelle cible du doigt avant la coupe ?",
+      "labels": [
+        "Approbation",
+        "Écoute",
+        "Surprise"
+      ],
+      "observed": "Le sourire s’efface et le regard se décale à gauche. En 563, la tête s’incline et la bouche s’ouvre. La taille des pupilles reste la même."
+    },
+    "clock": 60,
+    "offsets": [
+      0,
+      15,
+      28
+    ]
+  },
+  "passing-the-step": {
+    "partner": "duck-echo",
+    "keywords": "birds canetons collectif decalage duck duckling file flock followers foule group groupe imitation line mimic overlap retard rythme stagger timing troupe waddle wave",
+    "en": {
+      "title": "Pass a gesture down the line",
+      "frame": "Frame at beak level. Let each new bird see the preceding one before the camera moves past.",
+      "rhythm": "Pass a cue from one body to the next. Change the balance correction as well as the delay.",
+      "check": "With the sound muted, can you tell which bird learned the step last?"
+    },
+    "fr": {
+      "title": "Le geste passe dans la file",
+      "frame": "Place la caméra à hauteur de bec. Chaque nouveau caneton voit celui qui le précède.",
+      "rhythm": "Transmets le geste d’un corps au suivant. Varie le rattrapage en plus du décalage.",
+      "check": "En regardant sans le son, sait-on qui apprend le pas en dernier ?",
+      "labels": [
+        "Regarder",
+        "Copier",
+        "Bondir"
+      ],
+      "observed": "La caméra longe la file. Une patte reste en l’air pendant qu’un autre caneton prend son élan. Le plus petit ajoute un saut."
+    },
+    "clock": 60,
+    "offsets": [
+      0,
+      43,
+      80
+    ]
+  },
+  "last-in-line": {
+    "partner": "warm-turn",
+    "keywords": "airborne bird bord cadrage camera caneton catchup duckling framing groupe jump jumping last margin movement ombre retardataire saut shadow track travel travelling",
+    "en": {
+      "title": "Keep the straggler in frame",
+      "frame": "Protect the outer edge of the slowest follower while keeping some space ahead of the leader.",
+      "rhythm": "Leave room for the lag. Let the head turn and the landing finish before the leader faces forward again.",
+      "check": "Can you follow the smallest silhouette and its shadow all the way to the ground?"
+    },
+    "fr": {
+      "title": "Garder le dernier dans le cadre",
+      "frame": "Protège le bord du cadre du côté du retardataire. Laisse aussi de l’espace au premier.",
+      "rhythm": "Attends le retardataire. Laisse le regard suivre le saut et la réception avant de repartir.",
+      "check": "Peut-on suivre la petite silhouette et son ombre jusqu’au sol ?",
+      "labels": [
+        "Retard",
+        "En l’air",
+        "Réception"
+      ],
+      "observed": "Le plus petit reste en arrière à gauche. Un espace se creuse entre ses pattes et son ombre. Le marcheur se retourne pendant que le caneton rattrape le groupe."
+    },
+    "clock": 60,
+    "offsets": [
+      0,
+      31,
+      51
+    ]
   }
 }

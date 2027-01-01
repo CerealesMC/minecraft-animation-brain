@@ -36,8 +36,8 @@ class ReferenceScout(unittest.TestCase):
         self.addCleanup(temp.cleanup)
 
     def test_index(self):
-        self.assertEqual(call("check"), {"boards": 22, "exercises": 22, "status": "OK"})
-        self.assertEqual(len(self.data[1]), 4)
+        self.assertEqual(call("check"), {"boards": 28, "exercises": 28, "status": "OK"})
+        self.assertEqual(len(self.data[1]), 5)
         for key, item in self.data[3].items():
             self.assertNotEqual(key, item["partner"])
             for lang in ("en", "fr"):
@@ -54,6 +54,15 @@ class ReferenceScout(unittest.TestCase):
         self.assertEqual(call("find", "flèche contre épée")["matches"][0]["id"], "blade-contact")
         self.assertEqual(call("find", "noSuchGesture")["matches"], [])
         self.assertEqual(call("show", "blade-contact")["frames"], [264, 265, 268])
+
+    def test_staggered_gaze_and_stride(self):
+        for query, name in (("regard louche", "soft-glance"), ("caneton imitation", "duck-echo")):
+            match = call("find", query, "--lang", "fr", "--limit", "1")["matches"][0]
+            self.assertEqual(match["id"], name)
+        for fps, expected in (("30", [1, 7, 13]), ("60", [1, 12, 24])):
+            trial = call("mix", "soft-glance", "sole-roll", "--fps", fps, "--start", "1")
+            self.assertEqual([m["frame"] for m in trial["timeline"]], expected)
+            self.assertEqual(trial["status"], "trial")
 
     def test_flight_and_loop(self):
         r = call("mix", "wing-skim", "crystal-landing", "--lang", "fr")
@@ -126,7 +135,7 @@ class ReferenceScout(unittest.TestCase):
         manifest = out / "atlas.json"
         self.assertNotIn(clip.name, manifest.read_text("utf8"))
         args = ("--atlas", manifest)
-        self.assertEqual(call("check", *args)["boards"], 24)
+        self.assertEqual(call("check", *args)["boards"], 30)
         self.assertEqual(call("find", "qshape", *args)["matches"][0]["library"], "personal")
         m = call("mix", "wing-skim", "test-b", "--fps", "24", *args)
         self.assertEqual([c["frame"] for c in m["timeline"]], [1, 7, 19])
